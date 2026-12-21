@@ -25,11 +25,21 @@ import (
 
 // TaintApplyConfiguration represents a declarative configuration of the Taint type for use
 // with apply.
+//
+// The node this Taint is attached to has the "effect" on
+// any pod that does not tolerate the Taint.
 type TaintApplyConfiguration struct {
-	Key       *string             `json:"key,omitempty"`
-	Value     *string             `json:"value,omitempty"`
-	Effect    *corev1.TaintEffect `json:"effect,omitempty"`
-	TimeAdded *metav1.Time        `json:"timeAdded,omitempty"`
+	// key is the taint key to be applied to a node. Required.
+	// The taint key to be applied to a node.
+	Key *string `json:"key,omitempty"`
+	// value is the taint value corresponding to the taint key.
+	Value *string `json:"value,omitempty"`
+	// effect is the effect of the taint on pods
+	// that do not tolerate the taint. Required.
+	// Valid effects are NoSchedule, PreferNoSchedule and NoExecute.
+	Effect *corev1.TaintEffect `json:"effect,omitempty"`
+	// timeAdded represents the time at which the taint was added.
+	TimeAdded *metav1.Time `json:"timeAdded,omitempty"`
 }
 
 // TaintApplyConfiguration constructs a declarative configuration of the Taint type for use with
