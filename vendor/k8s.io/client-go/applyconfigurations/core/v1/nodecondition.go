@@ -25,13 +25,21 @@ import (
 
 // NodeConditionApplyConfiguration represents a declarative configuration of the NodeCondition type for use
 // with apply.
+//
+// NodeCondition contains condition information for a node.
 type NodeConditionApplyConfiguration struct {
-	Type               *corev1.NodeConditionType `json:"type,omitempty"`
-	Status             *corev1.ConditionStatus   `json:"status,omitempty"`
-	LastHeartbeatTime  *metav1.Time              `json:"lastHeartbeatTime,omitempty"`
-	LastTransitionTime *metav1.Time              `json:"lastTransitionTime,omitempty"`
-	Reason             *string                   `json:"reason,omitempty"`
-	Message            *string                   `json:"message,omitempty"`
+	// type is the type of node condition.
+	Type *corev1.NodeConditionType `json:"type,omitempty"`
+	// status is the status of the condition, one of True, False, Unknown.
+	Status *corev1.ConditionStatus `json:"status,omitempty"`
+	// lastHeartbeatTime is the last time we got an update on a given condition.
+	LastHeartbeatTime *metav1.Time `json:"lastHeartbeatTime,omitempty"`
+	// lastTransitionTime is the last time the condition transit from one status to another.
+	LastTransitionTime *metav1.Time `json:"lastTransitionTime,omitempty"`
+	// reason is the (brief) reason for the condition's last transition.
+	Reason *string `json:"reason,omitempty"`
+	// message is a human readable message indicating details about last transition.
+	Message *string `json:"message,omitempty"`
 }
 
 // NodeConditionApplyConfiguration constructs a declarative configuration of the NodeCondition type for use with

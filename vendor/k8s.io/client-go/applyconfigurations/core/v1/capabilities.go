@@ -24,8 +24,12 @@ import (
 
 // CapabilitiesApplyConfiguration represents a declarative configuration of the Capabilities type for use
 // with apply.
+//
+// Adds and removes POSIX capabilities from running containers.
 type CapabilitiesApplyConfiguration struct {
-	Add  []corev1.Capability `json:"add,omitempty"`
+	// add lists the capabilities to add to the container.
+	Add []corev1.Capability `json:"add,omitempty"`
+	// drop lists the capabilities to remove from the container.
 	Drop []corev1.Capability `json:"drop,omitempty"`
 }
 
