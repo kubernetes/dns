@@ -3,10 +3,10 @@
 [![Go Report Card](https://goreportcard.com/badge/github.com/miekg/dns)](https://goreportcard.com/report/miekg/dns)
 [![](https://godoc.org/github.com/miekg/dns?status.svg)](https://godoc.org/github.com/miekg/dns)
 
-DNS version 2 is now available at <https://codeberg.org/miekg/dns>, check it out if you want to
-help shape the next 15 years of the Go DNS package.
+DNS version 2 is now available at <https://codeberg.org/miekg/dns>. This version should be 2x faster across
+the board. Further optimizations welcome.
 
-The version here will see no new features and less and less development.
+The version here will only see specific fixes and nothing else. At some point this repo will be archived.
 
 # Alternative (more granular) approach to a DNS library
 
@@ -62,7 +62,7 @@ A not-so-up-to-date-list-that-may-be-actually-current:
 - https://www.dnsperf.com/
 - https://dnssectest.net/
 - https://github.com/oif/apex
-- https://github.com/jedisct1/dnscrypt-proxy
+- https://github.com/jedisct1/dnscrypt-proxy (migrated to v2)
 - https://github.com/jedisct1/rpdns
 - https://github.com/xor-gate/sshfp
 - https://github.com/rs/dnstrace
